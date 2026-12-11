@@ -2,11 +2,9 @@
 
 # Flora Archive
 
-A classroom **DBMS project** built around a searchable flower encyclopedia. Visitors explore species and view catalog analytics. Researchers sign in to add, edit, and delete flower records and maintain the classifications behind the catalog.
+Flora Archive is a searchable flower catalog backed by a relational database. Visitors browse species and explore catalog analytics. Researchers maintain flower records and their classifications through an authenticated workspace.
 
-**Java 17+** · **Jakarta Servlets and JSP** · **JDBC** · **MySQL 8** · **Tomcat 10.1** · **Bootstrap 5 and Chart.js**
-
-[Quick start](#quick-start) · [ER diagram](#er-diagram) · [How it works](#how-it-works) · [Demo walkthrough](#demo-walkthrough)
+[Demo walkthrough](#demo-walkthrough) · [Quick start](#quick-start) · [Tech stack](#tech-stack) · [ER diagram](#er-diagram) · [Project team](#project-team)
 
 ## What you can do
 
@@ -16,7 +14,18 @@ A classroom **DBMS project** built around a searchable flower encyclopedia. Visi
 | Filter by family, season, habitat, country, color, or tag | Assign classifications and upload JPG or WebP images |
 | Open species profiles and browse catalog analytics | Add entries to the classification lists |
 
+## Tech stack
+
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Web interface | JSP, Bootstrap 5, JavaScript, Chart.js | Catalog, researcher forms, and analytics charts |
+| Server | Java 17+, Jakarta Servlets, Apache Tomcat 10.1 | Routes, authentication, validation, and deployment |
+| Data access | JDBC, MySQL Connector/J, MySQL 8 | Queries, transactions, and the relational schema |
+
 ## ER diagram
+
+<details>
+<summary><strong>View the full relational schema</strong></summary>
 
 ```mermaid
 erDiagram
@@ -86,6 +95,8 @@ erDiagram
     }
 ```
 
+</details>
+
 Every flower has one family and one blooming season. The researcher who created it is optional. Four junction tables store many-to-many relationships and use composite primary keys to prevent duplicate links. Deleting a flower cascades to its junction rows. Deleting its creator clears the researcher reference.
 
 ## How it works
@@ -128,14 +139,9 @@ The seeded researcher account is for local classroom demos. Uploaded images are 
 
 ## Project team
 
-| Team Member | Contribution |
-| :--- | :--- |
-| **Mohammed Hassaan** | **Frontend:** Styled with Bootstrap 5 and JavaScript, using Chart.js to render catalog analytics. |
-| **Mohammad Muneeb** | |
-| **Mohammad Umair Z** | Prepared seed data, supported catalog browsing, and checked that analytics matched the database |
-| **Mohammed Zayid Khan** | |
+| Team member | Contribution |
+| --- | --- |
 | **Mohammed Hassaan** | Styled the frontend with Bootstrap 5 and JavaScript and visualized catalog analytics with Chart.js. |
 | **Mohammad Muneeb** | Helped connect researcher forms to the backend and tested adding, editing, and deleting records. |
-| **Mohammad Umair Z** | |
+| **Mohammad Umair Z** | Prepared seed data, supported catalog browsing, and checked that analytics matched the database. |
 | **Mohammed Zayid Khan** | Developed the Java and MySQL backend for researcher sign-in, catalog updates, and analytics. |
-
